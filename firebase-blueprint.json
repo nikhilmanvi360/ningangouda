@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "users": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Full name" },
+        "email": { "type": "string", "description": "Email address" },
+        "skills": { "type": "string", "description": "Comma-separated skills" },
+        "role": { "type": "string", "enum": ["user", "admin"], "description": "User role" }
+      },
+      "required": ["uid", "name", "email", "role"]
+    },
+    "jobs": {
+      "title": "Job",
+      "description": "Job or internship listing",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "description": "Job title" },
+        "company": { "type": "string", "description": "Company name" },
+        "skills_required": { "type": "string", "description": "Comma-separated required skills" },
+        "description": { "type": "string", "description": "Job description" },
+        "posted_at": { "type": "string", "format": "date-time", "description": "Timestamp when posted" },
+        "posted_by": { "type": "string", "description": "Admin UID who posted the job" }
+      },
+      "required": ["title", "company", "skills_required", "description", "posted_at", "posted_by"]
+    },
+    "applications": {
+      "title": "Application",
+      "description": "Job application record",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string", "description": "Applicant UID" },
+        "job_id": { "type": "string", "description": "Job ID" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"], "description": "Application status" },
+        "applied_at": { "type": "string", "format": "date-time", "description": "Timestamp when applied" },
+        "user_name": { "type": "string", "description": "Applicant name" },
+        "user_email": { "type": "string", "description": "Applicant email" },
+        "job_title": { "type": "string", "description": "Job title" },
+        "company": { "type": "string", "description": "Company name" }
+      },
+      "required": ["user_id", "job_id", "status", "applied_at", "user_name", "user_email", "job_title", "company"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "users",
+      "description": "User profiles"
+    },
+    "/jobs/{jobId}": {
+      "schema": "jobs",
+      "description": "Job listings"
+    },
+    "/applications/{applicationId}": {
+      "schema": "applications",
+      "description": "Job applications"
+    }
+  }
+}
